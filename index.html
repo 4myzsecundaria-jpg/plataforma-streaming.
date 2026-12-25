@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<title>System | Seu próximo play começa aqui</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090d;--panel:#11141d;--muted:#a7adbb;--white:#f7f8fc;--violet:#8b5cf6;--cyan:#36cfff;--gold:#f3c969}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1280px,calc(100% - 52px));margin:auto}
+header{height:76px;position:sticky;top:0;z-index:10;background:#08090deF;border-bottom:1px solid #ffffff12;backdrop-filter:blur(18px)}
+.nav{height:100%;display:flex;align-items:center;gap:38px}.logo{font:800 31px Outfit;letter-spacing:-1.8px;background:linear-gradient(110deg,#fff 15%,#b89aff 55%,#4ed8ff);color:transparent;background-clip:text}.logo b{color:#fff;background:none}
+nav{display:flex;gap:26px;font-size:13px;color:#c5c8d1}nav a:first-child{color:#fff;font-weight:800}.navright{margin-left:auto;display:flex;align-items:center;gap:17px}.search{font-size:20px;color:#d7d9e0}.avatar{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#7949e9,#25bce9);display:grid;place-items:center;font-weight:800}
+.hero{min-height:590px;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,#08090d 0%,#08090de8 31%,#08090d45 73%,#08090d55),linear-gradient(0deg,#08090d 0%,transparent 36%),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85') center 46%/cover}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 74% 45%,#7948ee30,transparent 35%);pointer-events:none}.hero .wrap{position:relative;z-index:1;padding:70px 0}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:7px 11px;border:1px solid #b18aff65;background:#8b5cf622;border-radius:4px;color:#d8c7ff;font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+h1{font:800 clamp(44px,6vw,76px)/.98 Outfit;letter-spacing:-3px;max-width:690px;margin:21px 0 17px}.hero p{max-width:540px;color:#d0d3dc;line-height:1.7;font-size:15px;margin:0 0 23px}.meta{font-size:12px;color:#c5c8d2;margin-bottom:20px}.meta strong{color:#fff}.meta span{margin:0 9px;color:#8c91a0}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{padding:13px 20px;border-radius:5px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:9px}.play{background:#fff;color:#090a0e}.more{background:#ffffff24;color:#fff;border:1px solid #ffffff25}.play:hover,.more:hover{transform:translateY(-2px)}
+.content{padding:20px 0 65px}.notice{margin:0 auto 34px;padding:13px 16px;border:1px solid #ffffff12;border-radius:8px;background:linear-gradient(90deg,#171426,#101722);color:#c6c8d1;font-size:12px}.notice b{color:#fff}
+.rail{margin:35px 0}.railhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.rail h2{font:700 21px Outfit;margin:0}.railhead a{font-size:11px;color:#a9b5ca}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.card{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#171a25;border:1px solid #ffffff14;transition:.25s}.card:hover{transform:scale(1.035);border-color:#a98aff88;box-shadow:0 12px 35px #0009}.card img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.88)}.card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#05060be8,transparent 75%)}.cardinfo{position:absolute;z-index:1;bottom:12px;left:13px;right:10px}.cardinfo small{font-size:9px;letter-spacing:1.4px;color:#c5aaff;font-weight:800}.cardinfo strong{display:block;font:700 16px Outfit;margin-top:4px}.tag{position:absolute;z-index:2;top:10px;left:10px;background:#0a0b10c9;border:1px solid #ffffff28;border-radius:3px;padding:5px 7px;font-size:9px;font-weight:800}
+.original{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.original .tile{min-height:190px;border-radius:9px;overflow:hidden;position:relative;padding:22px;display:flex;align-items:end;background-size:cover;background-position:center}.tile:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08090df2,transparent 90%),linear-gradient(110deg,#6b3cbd55,transparent)}.tile div{position:relative}.tile small{font-size:9px;letter-spacing:1.8px;color:#c9b4ff;font-weight:800}.tile h3{font:700 22px Outfit;margin:6px 0 0}
+.plan{margin:65px 0 20px;padding:36px;border-radius:12px;border:1px solid #8e68e866;background:radial-gradient(circle at 90% 10%,#56339b66,transparent 36%),linear-gradient(110deg,#171324,#101827);display:flex;align-items:center;justify-content:space-between;gap:25px}.plan h2{font:800 32px Outfit;margin:0 0 8px}.plan p{color:#c1c4d0;font-size:13px;line-height:1.7;margin:0;max-width:550px}.price{font:800 43px Outfit;white-space:nowrap}.price small{font:500 13px "DM Sans";color:#c1c4d0}
+footer{border-top:1px solid #ffffff12;padding:26px 0 38px;color:#858b99;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot .logo{font-size:24px}.legal{margin-top:17px;line-height:1.7;color:#666d7c}
+@media(max-width:850px){nav{display:none}.hero{min-height:540px;background-position:58% center}.cards{grid-template-columns:repeat(3,1fr)}.original{grid-template-columns:1fr 1fr}.plan{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.wrap{width:calc(100% - 30px)}header{height:64px}.nav{gap:16px}.logo{font-size:27px}.navright{gap:12px}.hero{min-height:570px}.hero .wrap{padding:55px 0}h1{font-size:49px;letter-spacing:-2px}.hero p{font-size:13px}.actions .btn{width:100%;justify-content:center}.content{padding-top:12px}.cards{grid-template-columns:repeat(2,1fr);gap:10px}.cardinfo strong{font-size:13px}.original{grid-template-columns:1fr}.tile{min-height:165px!important}.plan{padding:25px 20px}.plan h2{font-size:27px}.price{font-size:38px}.foot{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#"><b>S</b>ystem</a>
+<nav><a href="#inicio">Início</a><a href="#filmes">Filmes</a><a href="#series">Séries</a><a href="#originais">Originais</a><a href="#planos">Planos</a></nav>
+<div class="navright"><a class="search" href="#filmes" aria-label="Buscar">⌕</a><a href="#planos" style="font-size:12px;font-weight:700">Entrar</a><div class="avatar">S</div></div>
+</div></header>
+<main>
+<section class="hero" id="inicio"><div class="wrap">
+<div class="pill">✦ ESTREIA • UNIVERSO SYSTEM</div>
+<h1>O seu próximo<br>mundo começa<br><span style="color:#b99aff">aqui.</span></h1>
+<div class="meta"><strong>Uma nova experiência</strong><span>•</span> Filmes <span>•</span> Séries <span>•</span> Descobertas</div>
+<p>Prepare a pipoca e escolha sua próxima história. Um universo de entretenimento com uma experiência simples, bonita e feita para você.</p>
+<div class="actions"><a class="btn play" href="#filmes">▶ Explorar catálogo</a><a class="btn more" href="#originais">＋ Conheça a System</a></div>
+</div></section>
+<div class="wrap content">
+<div class="notice">✦ <b>Bem-vindo à System.</b> Uma nova experiência de entretenimento está sendo preparada.</div>
+<section class="rail" id="filmes"><div class="railhead"><h2>Filmes em destaque</h2><a href="#planos">VER TUDO　›</a></div><div class="cards">
+<article class="card"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=85" alt="Cena cinematográfica"><span class="tag">DESTAQUE</span><div class="cardinfo"><small>FILME</small><strong>Grandes histórias</strong></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=85" alt="Céu estrelado"><span class="tag">AVENTURA</span><div class="cardinfo"><small>FILME</small><strong>Além das estrelas</strong></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85" alt="Paisagem"><span class="tag">EM BREVE</span><div class="cardinfo"><small>FILME</small><strong>Novos caminhos</strong></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=85" alt="Mar"><span class="tag">EM BREVE</span><div class="cardinfo"><small>FILME</small><strong>Mar aberto</strong></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=85" alt="Paisagem de fantasia"><span class="tag">NOVIDADE</span><div class="cardinfo"><small>FILME</small><strong>Outro universo</strong></div></article>
+</div></section>
+<section class="rail" id="series"><div class="railhead"><h2>Séries para descobrir</h2><a href="#planos">VER TUDO　›</a></div><div class="cards">
+<article class="card"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=85" alt="Cinema"><span class="tag">SÉRIE</span><div class="cardinfo"><small>DRAMA</small><strong>Por trás da cena</strong></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=85" alt="Montanhas ao amanhecer"><span class="tag">SÉRIE</span><div class="cardinfo"><small>DESCOBERTA</small><strong>Horizontes</strong></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=700&q=85" alt="Floresta"><span class="tag">EM BREVE</span><div class="cardinfo"><small>SÉRIE</small><strong>Terras ocultas</strong></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=700&q=85" alt="Paisagem"><span class="tag">SÉRIE</span><div class="cardinfo"><small>AVENTURA</small><strong>Rota desconhecida</strong></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=85" alt="Lago nas montanhas"><span class="tag">NOVIDADE</span><div class="cardinfo"><small>SÉRIE</small><strong>Refúgio</strong></div></article>
+</div></section>
+<section class="rail" id="originais"><div class="railhead"><h2>Descubra a System</h2><a href="#planos">SAIBA MAIS　›</a></div><div class="original">
+<div class="tile" style="background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85')"><div><small>UMA NOVA JORNADA</small><h3>Histórias que ficam.</h3></div></div>
+<div class="tile" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85')"><div><small>EXPLORE MAIS</small><h3>Seu mundo, suas escolhas.</h3></div></div>
+<div class="tile" style="background-image:url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85')"><div><small>VIVA A EXPERIÊNCIA</small><h3>O play é seu.</h3></div></div>
+</div></section>
+<section class="plan" id="planos"><div><h2>Entre para a System.</h2><p>Uma assinatura simples para começar. Nesta primeira fase, o pagamento e a ativação serão confirmados manualmente pela administração.</p></div><div><div class="price">R$ 30 <small>/ mês</small></div><a class="btn play" href="mailto:contato@system.example?subject=Quero%20conhecer%20a%20System">Tenho interesse　→</a></div></section>
+</div></main>
+<footer><div class="wrap"><div class="foot"><a class="logo" href="#">System</a><span>© 2026 System. Todos os direitos reservados.</span><span>Início　　Planos　　Contato</span></div><div class="legal">Página demonstrativa em desenvolvimento. As imagens são ilustrativas. O catálogo será preenchido somente com conteúdos próprios, licenciados ou autorizados para distribuição. Conta, reprodução de vídeos, pagamentos e catálogo real ainda serão implementados.</div></div></footer>
+</body></html>
