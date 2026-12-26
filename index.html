@@ -257,4 +257,215 @@ footer{border-top:1px solid #ffffff12;padding:26px 0 38px;color:#858b99;font-siz
   }
 </script>
 
+<style>
+  #system-profile {
+    display: none;
+    max-width: 520px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #141421;
+    border: 1px solid #49317c;
+    border-radius: 18px;
+    color: white;
+    font-family: Arial, sans-serif;
+  }
+
+  #system-profile h2 {
+    color: #a77aff;
+    text-align: center;
+  }
+
+  #system-profile input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #393950;
+    border-radius: 9px;
+    background: #202033;
+    color: white;
+  }
+
+  #system-profile button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(135deg,#792cff,#247bff);
+    color: white;
+    font-weight: bold;
+  }
+
+  #system-avatar {
+    display: block;
+    width: 100px;
+    height: 100px;
+    margin: 15px auto;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #29293c;
+  }
+
+  #system-profile-message {
+    text-align: center;
+    font-size: 13px;
+  }
+</style>
+
+<section id="system-profile">
+  <h2>Meu Perfil</h2>
+  <p style="text-align:center">Bem-vindo à System!</p>
+
+  <img id="system-avatar" alt="Foto de perfil">
+
+  <label>Escolher foto de perfil</label>
+  <input id="system-avatar-file" type="file" accept="image/*">
+
+  <label>Nome completo</label>
+  <input id="system-profile-name" placeholder="Seu nome completo">
+
+  <label>Nome de usuário</label>
+  <input id="system-profile-username" placeholder="Seu nome de usuário">
+
+  <label>Novo e-mail</label>
+  <input id="system-profile-email" type="email" placeholder="Seu novo e-mail">
+
+  <label>Nova senha</label>
+  <input id="system-profile-password" type="password" placeholder="Sua nova senha">
+
+  <button onclick="systemSaveProfile()">Salvar alterações</button>
+  <p id="system-profile-message"></p>
+</section>
+
+<script>
+async function systemLoadProfile() {
+  const { data: { user } } = await systemAuth.auth.getUser();
+
+  if (!user) return;
+
+  document.getElementById("system-profile").style.display = "block";
+  document.getElementById("system-auth").style.display = "none";
+
+  document.getElementById("system-profile-email").value = user.email || "";
+
+  const { data, error } = await systemAuth
+    .from("profiles")
+    .select("full_name, username, avatar_url")
+    .eq("id", user.id)
+    .single();
+
+  if (error) {
+    document.getElementById("system-profile-message").textContent =
+      "Não foi possível carregar seu perfil.";
+    return;
+  }
+
+  document.getElementById("system-profile-name").value = data.full_name || "";
+  document.getElementById("system-profile-username").value = data.username || "";
+
+  if (data.avatar_url) {
+    document.getElementById("system-avatar").src = data.avatar_url;
+  }
+}
+
+async function systemSaveProfile() {
+  const { data: { user } } = await systemAuth.auth.getUser();
+
+  if (!user) return;
+
+  const message = document.getElementById("system-profile-message");
+  message.textContent = "Salvando alterações...";
+
+  const name = document.getElementById("system-profile-name").value.trim();
+  const username = document.getElementById("system-profile-username").value.trim();
+  const email = document.getElementById("system-profile-email").value.trim();
+  const password = document.getElementById("system-profile-password").value;
+  const file = document.getElementById("system-avatar-file").files[0];
+
+  let avatarUrl = null;
+
+  if (file) {
+    if (!file.type.startsWith("image/")) {
+      message.textContent = "Escolha um arquivo de imagem.";
+      return;
+    }
+
+    if (file.size > 3 * 1024 * 1024) {
+      message.textContent = "A imagem deve ter no máximo 3 MB.";
+      return;
+    }
+
+    const extension = file.name.split(".").pop().toLowerCase();
+    const path = user.id + "/avatar-" + Date.now() + "." + extension;
+
+    const { error: uploadError } = await systemAuth.storage
+      .from("avatars")
+      .upload(path, file);
+
+    if (uploadError) {
+      message.textContent = "Erro ao enviar a foto: " + uploadError.message;
+      return;
+    }
+
+    const { data: publicData } = systemAuth.storage
+      .from("avatars")
+      .getPublicUrl(path);
+
+    avatarUrl = publicData.publicUrl;
+  }
+
+  const changes = {
+    full_name: name,
+    username: username || null
+  };
+
+  if (avatarUrl) changes.avatar_url = avatarUrl;
+
+  const { error: profileError } = await systemAuth
+    .from("profiles")
+    .update(changes)
+    .eq("id", user.id);
+
+  if (profileError) {
+    message.textContent = "Erro ao salvar perfil: " + profileError.message;
+    return;
+  }
+
+  if (email && email !== user.email) {
+    const { error } = await systemAuth.auth.updateUser({ email });
+
+    if (error) {
+      message.textContent = "Perfil salvo, mas o e-mail não foi alterado: " + error.message;
+      return;
+    }
+  }
+
+  if (password) {
+    const { error } = await systemAuth.auth.updateUser({ password });
+
+    if (error) {
+      message.textContent = "Perfil salvo, mas a senha não foi alterada: " + error.message;
+      return;
+    }
+
+    document.getElementById("system-profile-password").value = "";
+  }
+
+  if (avatarUrl) {
+    document.getElementById("system-avatar").src = avatarUrl;
+  }
+
+  message.textContent = "Perfil atualizado com sucesso!";
+}
+
+systemAuth.auth.onAuthStateChange((event, session) => {
+  if (session) {
+    setTimeout(systemLoadProfile, 0);
+  } else {
+    document.getElementById("system-profile").style.display = "none";
+  }
+});
+</script>
+
 </body></html>
