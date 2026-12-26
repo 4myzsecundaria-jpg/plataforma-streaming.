@@ -35,10 +35,10 @@ footer{border-top:1px solid var(--line);padding:28px clamp(16px,4vw,58px);color:
   </nav>
   <div class="header-right">
     <input id="searchBox" class="search" type="search" placeholder="Buscar..." aria-label="Buscar conteúdo">
-    <button id="avatarButton" class="avatar-btn" aria-label="Abrir conta" title="Minha conta">?</button>
+    <button id="avatarButton" class="avatar-btn" aria-label="Abrir conta e editar perfil" title="Minha conta">♙</button>
     <div id="accountMenu" class="account-menu hidden">
       <div class="user-mini"><strong id="menuName">Visitante</strong><small id="menuEmail">Entre na sua conta</small></div>
-      <button onclick="openAccount()">Minha conta</button>
+      <button onclick="openAccount()">Editar perfil e foto</button>
       <button onclick="showPage('subscription')">Minha assinatura</button>
       <button onclick="showPage('settings')">Configurações</button>
       <button id="menuLogin" onclick="openAuth('login')">Entrar / Criar conta</button>
@@ -57,6 +57,7 @@ footer{border-top:1px solid var(--line);padding:28px clamp(16px,4vw,58px);color:
       </div>
     </div>
     <div class="content">
+      <section class="section"><div class="section-head"><h2>Explore por categoria</h2><span>Escolha onde quer entrar</span></div><div class="actions" style="margin-top:0"><button class="btn btn-secondary" onclick="showPage('movies')">Filmes</button><button class="btn btn-secondary" onclick="showPage('series')">Séries</button><button class="btn btn-secondary" onclick="showPage('originals')">Originais System</button><button class="btn btn-secondary" onclick="showPage('plans')">Plano mensal</button></div></section>
       <section class="section"><div class="section-head"><h2>Em destaque</h2><span>Seleção System</span></div><div class="rail" id="featuredRail"></div></section>
       <section class="section"><div class="section-head"><h2>Filmes para sua próxima sessão</h2><span>Filmes</span></div><div class="rail" id="movieRail"></div></section>
       <section class="section"><div class="section-head"><h2>Séries para maratonar</h2><span>Séries</span></div><div class="rail" id="seriesRail"></div></section>
@@ -112,7 +113,7 @@ function showPage(page){
   const filtered=page==='movies'?sample.filter(x=>x.type==='Filme'):page==='series'?sample.filter(x=>x.type==='Série'):sample.slice(0,4);
   other.innerHTML=`<div class="page"><button class="back" onclick="showPage('home')">← Voltar ao início</button><h1>${page==='movies'?'Filmes':page==='series'?'Séries':'Originais System'}</h1><p class="sub">Explore o catálogo do System.</p><div class="rail">${filtered.map(x=>`<article class="poster"><img src="${x.img}" alt="${escapeHTML(x.title)}"><span class="tag">${x.label}</span><div class="poster-title">${escapeHTML(x.title)}</div></article>`).join('')}</div></div>`;
  }else if(page==='plans'){
-  other.innerHTML=`<div class="page"><button class="back" onclick="showPage('home')">← Voltar ao início</button><h1>Um plano. Muitas histórias.</h1><p class="sub">Entre no universo System.</p><div class="plans"><div class="panel"><span class="eyebrow">System mensal</span><div class="price">R$ 30 <small style="font-size:14px;color:#aaa">/ mês</small></div><ul class="feature-list"><li>Acesso conforme assinatura ativa</li><li>Conta individual</li><li>Perfil pessoal</li><li>Assinatura de 30 dias após confirmação</li></ul><button class="btn btn-primary" onclick="openAccount()">Minha conta</button></div><div class="panel"><h2>Como assinar</h2><p class="sub">O pagamento e a ativação ainda são realizados manualmente pelo administrador. Esta página não cobra nem confirma pagamentos.</p></div></div></div>`;
+  other.innerHTML=`<div class="page"><button class="back" onclick="showPage('home')">← Voltar ao início</button><h1>Um plano. Muitas histórias.</h1><p class="sub">Entre no universo System.</p><div class="plans"><div class="panel"><span class="eyebrow">System mensal</span><div class="price">R$ 30 <small style="font-size:14px;color:#aaa">por mês</small></div><ul class="feature-list"><li>Acesso conforme assinatura ativa</li><li>Conta individual</li><li>Perfil pessoal</li><li>Assinatura de 30 dias após confirmação</li></ul><button class="btn btn-primary" onclick="openAuth('signup')">Quero assinar — R$ 30/mês</button></div><div class="panel"><h2>Como assinar</h2><p class="sub">O pagamento e a ativação ainda são realizados manualmente pelo administrador. Esta página não cobra nem confirma pagamentos.</p></div></div></div>`;
  }else if(page==='profile'){renderAccountPage('profile');}
  else if(page==='subscription'){renderAccountPage('subscription');}
  else if(page==='settings'){renderAccountPage('settings');}
@@ -140,15 +141,25 @@ async function authSubmit(e){
  const btn=document.getElementById('authSubmit');btn.disabled=true;btn.textContent='Aguarde...';hideStatus('authMessage');
  try{
   if(authMode==='signup'){
-   const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name}}});if(error)throw error;
+   const redirectTo=window.location.origin+window.location.pathname;
+   const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:redirectTo}});if(error)throw error;
    if(data.session){currentUser=data.user;await loadProfile();closeAuth();showPage('home');}
-   else showStatus('authMessage','Conta criada. Confira seu e-mail para confirmar o cadastro e depois entre no System.','success');
+   else {showStatus('authMessage','Conta criada! Enviamos um link de confirmação para '+email+'. Abra o e-mail, confirme a conta e depois volte aqui para entrar.','success'); document.getElementById('authMessage').insertAdjacentHTML('beforeend','<br><button type="button" class="modal-switch" onclick="resendConfirmation()">Reenviar e-mail de confirmação</button>');}
   }else{
    const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
    currentUser=data.user;await loadProfile();closeAuth();showPage('home');
   }
  }catch(err){showStatus('authMessage',friendlyError(err),'error');}
  finally{btn.disabled=false;btn.textContent=authMode==='signup'?'Criar conta':'Entrar';}
+}
+async function resendConfirmation(){
+ const email=document.getElementById('authEmail').value.trim();
+ if(!email){showStatus('authMessage','Digite o e-mail usado no cadastro.','error');return;}
+ try{
+  const {error}=await db.auth.resend({type:'signup',email,options:{emailRedirectTo:window.location.origin+window.location.pathname}});
+  if(error)throw error;
+  showStatus('authMessage','Se o cadastro estiver aguardando confirmação, um novo e-mail foi solicitado. Confira também a caixa de spam.','success');
+ }catch(err){showStatus('authMessage',friendlyError(err),'error');}
 }
 function friendlyError(err){const m=err?.message||'Erro inesperado.';if(/invalid login credentials/i.test(m))return'E-mail ou senha incorretos.';if(/email not confirmed/i.test(m))return'Confirme seu e-mail antes de entrar.';return m;}
 async function loadProfile(){
@@ -163,7 +174,7 @@ function updateHeader(){
  document.getElementById('menuLogin').classList.toggle('hidden',!!currentUser);document.getElementById('menuLogout').classList.toggle('hidden',!currentUser);
  const b=document.getElementById('avatarButton');
  if(currentProfile?.avatar_url){b.innerHTML=`<img src="${escapeHTML(currentProfile.avatar_url)}" alt="Foto do perfil">`;}
- else b.textContent=(name.trim()[0]||'?').toUpperCase();
+ else b.textContent='♙';
 }
 async function signOut(){if(db)await db.auth.signOut();currentUser=null;currentProfile=null;updateHeader();showPage('home');}
 function accountShell(title,desc,body){return `<div class="page"><button class="back" onclick="showPage('home')">← Voltar ao início</button><h1>${title}</h1><p class="sub">${desc}</p>${body}</div>`;}
@@ -231,7 +242,7 @@ document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('clic
 document.getElementById('avatarButton').addEventListener('click',()=>document.getElementById('accountMenu').classList.toggle('hidden'));
 document.addEventListener('click',e=>{const menu=document.getElementById('accountMenu');if(!menu.contains(e.target)&&!document.getElementById('avatarButton').contains(e.target))menu.classList.add('hidden');});
 document.getElementById('authForm').addEventListener('submit',authSubmit);
-document.getElementById('searchBox').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value.trim().toLowerCase();const matches=sample.filter(x=>x.title.toLowerCase().includes(q));document.getElementById('otherPage').classList.remove('hidden');document.getElementById('homePage').classList.add('hidden');document.getElementById('otherPage').innerHTML=`<div class="page"><button class="back" onclick="showPage('home')">← Voltar ao início</button><h1>Busca</h1><p class="sub">Resultados para: ${escapeHTML(q)}</p><div class="rail">${matches.map(x=>`<article class="poster"><img src="${x.img}" alt="${escapeHTML(x.title)}"><div class="poster-title">${escapeHTML(x.title)}</div></article>`).join('')||'<div class="empty">Nenhum título encontrado na demonstração.</div>'}</div></div>`;}}});
+document.getElementById('searchBox').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value.trim().toLowerCase();const matches=sample.filter(x=>x.title.toLowerCase().includes(q));document.getElementById('otherPage').classList.remove('hidden');document.getElementById('homePage').classList.add('hidden');document.getElementById('otherPage').innerHTML=`<div class="page"><button class="back" onclick="showPage('home')">← Voltar ao início</button><h1>Busca</h1><p class="sub">Resultados para: ${escapeHTML(q)}</p><div class="rail">${matches.map(x=>`<article class="poster"><img src="${x.img}" alt="${escapeHTML(x.title)}"><div class="poster-title">${escapeHTML(x.title)}</div></article>`).join('')||'<div class="empty">Nenhum título encontrado na demonstração.</div>'}</div></div>`;}});
 document.getElementById('year').textContent=new Date().getFullYear();
 initRails();
 try{
