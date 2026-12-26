@@ -67,4 +67,17 @@ footer{border-top:1px solid #ffffff12;padding:26px 0 38px;color:#858b99;font-siz
 <section class="plan" id="planos"><div><h2>Entre para a System.</h2><p>Uma assinatura simples para começar. Nesta primeira fase, o pagamento e a ativação serão confirmados manualmente pela administração.</p></div><div><div class="price">R$ 30 <small>/ mês</small></div><a class="btn play" href="mailto:contato@system.example?subject=Quero%20conhecer%20a%20System">Tenho interesse　→</a></div></section>
 </div></main>
 <footer><div class="wrap"><div class="foot"><a class="logo" href="#">System</a><span>© 2026 System. Todos os direitos reservados.</span><span>Início　　Planos　　Contato</span></div><div class="legal">Página demonstrativa em desenvolvimento. As imagens são ilustrativas. O catálogo será preenchido somente com conteúdos próprios, licenciados ou autorizados para distribuição. Conta, reprodução de vídeos, pagamentos e catálogo real ainda serão implementados.</div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = "https://kveyztpyrrndzsznqxqh.supabase.co";
+
+  const SUPABASE_KEY = "sb_publishable_jJqVpoUi4F5f6ueMj45kag_eZ6ewH6J";
+
+  window.systemSupabase = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+</script>
+
 </body></html>
