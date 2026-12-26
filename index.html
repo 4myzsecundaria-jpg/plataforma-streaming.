@@ -3,256 +3,244 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080811">
-<title>System — Seu próximo universo começa aqui</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080810">
+<title>System — Streaming</title>
 <style>
-:root{--bg:#080811;--panel:#11111e;--panel2:#19192a;--line:rgba(255,255,255,.09);--muted:#a5a4b8;--white:#f8f7ff;--purple:#8b45ff;--blue:#347dff;--grad:linear-gradient(115deg,#8b45ff,#347dff)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif}button,input{font:inherit}button{cursor:pointer}.topbar{height:76px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;background:rgba(8,8,17,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.brand{font:800 29px Outfit,sans-serif;letter-spacing:-1.4px;color:white;text-decoration:none}.brand span{color:#a875ff}.nav{display:flex;gap:27px;align-items:center;margin-left:35px;margin-right:auto}.nav a{color:#c5c3d2;text-decoration:none;font-size:14px;font-weight:600}.nav a:hover{color:white}.right{display:flex;align-items:center;gap:14px}.login-link{border:0;background:transparent;color:white;font-weight:700}.avatar-btn{width:42px;height:42px;border-radius:50%;border:2px solid #8252e9;background:#211a37;color:white;font-weight:800;display:none;align-items:center;justify-content:center;overflow:hidden}.avatar-btn img{width:100%;height:100%;object-fit:cover}.cta{border:0;border-radius:999px;background:var(--grad);color:white;padding:12px 20px;font-weight:800;box-shadow:0 8px 25px #5425a744}.hero{min-height:560px;padding:90px 7% 70px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#080811 0%,rgba(8,8,17,.94) 32%,rgba(8,8,17,.4) 100%),linear-gradient(0deg,#080811 0%,transparent 45%),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=85') center/cover}.hero-content{max-width:620px;position:relative;z-index:1}.eyebrow{color:#b995ff;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:800}.hero h1{font:800 clamp(42px,6vw,72px)/.99 Outfit,sans-serif;letter-spacing:-2px;margin:18px 0}.hero p{color:#c2c0d0;line-height:1.7;font-size:16px;max-width:520px}.hero-actions{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}.outline{border:1px solid #ffffff55;background:#ffffff10;color:white;border-radius:999px;padding:12px 20px;font-weight:700}.section{padding:25px 5.5% 28px}.section h2{font:700 23px Outfit,sans-serif;margin:0 0 18px}.rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.poster{height:230px;border-radius:13px;overflow:hidden;position:relative;background:#1a1a2a;border:1px solid var(--line)}.poster img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.poster:hover img{transform:scale(1.06)}.poster:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.8))}.poster span{position:absolute;z-index:1;bottom:13px;left:13px;font-weight:800}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{padding:24px;border:1px solid var(--line);background:linear-gradient(145deg,#171527,#10101a);border-radius:16px}.feature b{font:700 19px Outfit}.feature p{color:var(--muted);line-height:1.6;font-size:14px}.plan{margin:35px 5.5% 70px;padding:34px;border-radius:22px;background:linear-gradient(110deg,#251543,#10234a);border:1px solid #7650bb55;display:flex;justify-content:space-between;align-items:center;gap:20px}.plan h2{font:700 27px Outfit;margin:0 0 8px}.plan p{color:#d1c9e4;margin:0}.price{font:800 38px Outfit}.price small{font:500 14px;color:#c7c0d8}.footer{padding:28px 5.5%;border-top:1px solid var(--line);color:#858398;font-size:12px;line-height:1.6}
-.dropdown{display:none;position:absolute;right:5.5%;top:67px;width:270px;padding:12px;background:#171625;border:1px solid #ffffff20;border-radius:16px;box-shadow:0 18px 55px #0009;z-index:30}.dropdown.open{display:block}.drop-user{display:flex;align-items:center;gap:11px;padding:10px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:7px}.drop-user .mini{width:42px;height:42px;border-radius:50%;background:#39245e;display:grid;place-items:center;overflow:hidden;font-weight:800}.mini img{width:100%;height:100%;object-fit:cover}.drop-user small{display:block;color:var(--muted);margin-top:3px;max-width:175px;overflow:hidden;text-overflow:ellipsis}.drop-item{width:100%;display:flex;gap:11px;align-items:center;text-align:left;padding:12px 10px;border:0;border-radius:9px;color:#eee;background:transparent;font-weight:600}.drop-item:hover{background:#ffffff0d}.drop-item.signout{color:#ff9caa}
-.overlay{display:none;position:fixed;inset:0;background:#05050bdc;backdrop-filter:blur(9px);z-index:50;overflow:auto;padding:24px 14px}.overlay.show{display:flex;align-items:center;justify-content:center}.modal{width:min(100%,440px);background:#12121f;border:1px solid #ffffff17;border-radius:22px;padding:28px;box-shadow:0 25px 80px #000b;position:relative}.modal h2{font:700 27px Outfit;margin:0 0 7px}.muted{color:var(--muted);font-size:14px;line-height:1.55}.field{margin-top:15px}.field label{display:block;font-size:12px;color:#c5c2d4;font-weight:700;margin-bottom:7px}.field input{width:100%;padding:13px 14px;border:1px solid #37364c;border-radius:10px;background:#0c0c16;color:white;outline:none}.field input:focus{border-color:#9862ff}.full{width:100%;margin-top:17px}.switch{background:none;border:0;color:#b995ff;font-weight:700;margin-top:15px}.close{position:absolute;right:17px;top:14px;background:none;border:0;color:#aaa;font-size:24px}.message{min-height:20px;margin:13px 0 0;font-size:13px;color:#c9b6ff;line-height:1.45}.profile-wrap{display:none;position:relative;z-index:1;max-width:1100px;margin:30px auto 70px;padding:0 20px}.profile-wrap.show{display:block}.profile-head{display:flex;align-items:center;gap:18px;padding:26px;background:linear-gradient(110deg,#211638,#121a31);border:1px solid var(--line);border-radius:18px}.profile-photo{width:82px;height:82px;border-radius:50%;background:#38245e;display:grid;place-items:center;font:800 30px Outfit;overflow:hidden;flex-shrink:0}.profile-photo img{width:100%;height:100%;object-fit:cover}.profile-head h1{font:700 28px Outfit;margin:0 0 5px}.profile-head p{color:var(--muted);margin:0;font-size:14px}.profile-layout{display:grid;grid-template-columns:235px 1fr;gap:18px;margin-top:18px}.profile-nav,.profile-card{background:#11111e;border:1px solid var(--line);border-radius:16px;padding:16px}.profile-nav button{display:block;width:100%;text-align:left;padding:13px;border:0;border-radius:9px;background:transparent;color:#d8d5e4;font-weight:700}.profile-nav button.active,.profile-nav button:hover{background:#28203b;color:white}.profile-card{padding:25px}.profile-card h2{font:700 22px Outfit;margin:0 0 6px}.tab-content{display:none}.tab-content.active{display:block}.photo-row{display:flex;align-items:center;gap:15px;margin:18px 0}.photo-row .profile-photo{width:68px;height:68px}.small-btn{border:1px solid #ffffff2b;border-radius:9px;background:#ffffff0b;color:white;padding:10px 13px;font-weight:700}.subscription-box{padding:20px;border-radius:13px;background:linear-gradient(110deg,#24163e,#142344);margin-top:18px}.status{display:inline-block;padding:5px 9px;border-radius:99px;background:#ffffff15;color:#d9c7ff;font-size:12px;font-weight:800}.empty{color:var(--muted);font-size:14px;line-height:1.6}.hidden{display:none!important}
-@media(max-width:760px){.topbar{height:66px;padding:0 18px}.brand{font-size:26px}.nav{display:none}.hero{min-height:520px;padding:75px 22px 55px;background-position:60% center}.hero h1{font-size:49px}.section{padding:22px 18px}.rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.poster{height:220px}.feature-grid{grid-template-columns:1fr}.plan{margin:25px 18px 50px;display:block;padding:25px}.price{margin-top:20px}.profile-layout{grid-template-columns:1fr}.profile-nav{display:flex;overflow:auto;gap:5px}.profile-nav button{white-space:nowrap;width:auto}.profile-card{padding:19px}.profile-head{padding:19px}.profile-head h1{font-size:23px}}
+:root{--bg:#080810;--panel:#11111d;--panel2:#19192a;--text:#f7f7fb;--muted:#a5a5b8;--purple:#7c3aed;--blue:#2563eb;--line:rgba(255,255,255,.1);--danger:#ff647c;--ok:#54d69a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.hidden{display:none!important}
+header{height:72px;position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:28px;padding:0 clamp(16px,4vw,58px);background:rgba(8,8,16,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px;background:linear-gradient(100deg,#a78bfa,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+nav{display:flex;align-items:center;gap:24px;flex:1;min-width:0}nav button{background:none;border:0;color:#c7c7d4;font-size:14px;padding:10px 0;white-space:nowrap}nav button.active,nav button:hover{color:#fff}
+.header-right{display:flex;align-items:center;gap:12px;position:relative}.search{width:min(220px,22vw);background:#151522;border:1px solid var(--line);border-radius:999px;padding:10px 14px;color:#fff;outline:none}.avatar-btn{width:39px;height:39px;border-radius:50%;border:2px solid #8b5cf6;background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;font-weight:800;overflow:hidden;padding:0;flex-shrink:0}.avatar-btn img{width:100%;height:100%;object-fit:cover}.account-menu{position:absolute;right:0;top:52px;width:230px;padding:9px;background:#171725;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px #0009}.account-menu button{display:block;width:100%;text-align:left;padding:12px;border:0;border-radius:9px;background:none;color:#eee}.account-menu button:hover{background:#292940}.account-menu .user-mini{padding:10px 12px;border-bottom:1px solid var(--line);margin-bottom:5px;min-width:0}.user-mini strong,.user-mini small{display:block;overflow-wrap:anywhere}.user-mini small{color:var(--muted);font-size:12px;margin-top:3px}
+main{min-height:calc(100vh - 72px)}.hero{min-height:490px;display:flex;align-items:flex-end;padding:70px clamp(20px,6vw,90px);position:relative;isolation:isolate;background:linear-gradient(90deg,#080810 0%,rgba(8,8,16,.88) 30%,rgba(8,8,16,.2) 100%),linear-gradient(0deg,#080810 0%,transparent 55%),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23') center/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 75% 25%,rgba(93,55,180,.35),transparent 45%)}
+.hero-content{max-width:590px}.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#b9a1ff;font-weight:800}.hero h1{font-size:clamp(38px,6vw,68px);line-height:.98;margin:14px 0;letter-spacing:-2px}.hero p{color:#d0d0dc;line-height:1.65;max-width:520px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{border:0;border-radius:9px;padding:12px 20px;font-weight:800}.btn-primary{background:linear-gradient(100deg,var(--purple),var(--blue));color:white}.btn-secondary{background:#ffffff20;color:white;border:1px solid #ffffff25}.btn:hover{filter:brightness(1.12)}.content{padding:26px clamp(16px,4vw,58px) 70px}.section{margin:0 0 35px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.section h2{font-size:21px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(145px,190px);gap:14px;overflow-x:auto;padding:3px 2px 15px;scrollbar-width:thin;scrollbar-color:#514276 transparent}.poster{position:relative;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#272044,#12121d);border:1px solid #ffffff12;transition:transform .2s}.poster:hover{transform:translateY(-5px)}.poster img{width:100%;height:100%;object-fit:cover;display:block}.poster .poster-title{position:absolute;inset:auto 0 0;padding:35px 12px 12px;background:linear-gradient(transparent,#05050bea);font-weight:800;font-size:14px}.poster .tag{position:absolute;top:9px;left:9px;background:#090912c9;padding:5px 8px;border-radius:6px;font-size:10px}
+.page{padding:42px clamp(16px,5vw,70px) 80px;max-width:1100px;margin:auto}.page h1{font-size:clamp(28px,4vw,42px);margin:0 0 8px}.sub{color:var(--muted);margin:0 0 28px;line-height:1.55}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);margin:18px 0;min-width:0}.panel h2{font-size:19px;margin:0 0 18px}.profile-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px}.profile-side{text-align:center}.big-avatar{width:112px;height:112px;border-radius:50%;margin:0 auto 14px;overflow:hidden;background:linear-gradient(135deg,#6d28d9,#2563eb);display:grid;place-items:center;font-size:38px;font-weight:900;border:3px solid #a78bfa}.big-avatar img{width:100%;height:100%;object-fit:cover}.field{margin:0 0 17px;min-width:0}.field label{display:block;font-size:13px;color:#d4d4e0;margin-bottom:7px}.field input{width:100%;max-width:100%;background:#090912;border:1px solid #303044;border-radius:9px;padding:13px;color:#fff;outline:none;min-width:0}.field input:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf622}.hint{font-size:12px;color:var(--muted);line-height:1.5}.status{padding:12px 14px;border-radius:9px;background:#ffffff0a;color:#d8d8e5;font-size:13px;margin:12px 0;overflow-wrap:anywhere}.status.error{color:#ff9aaa;background:#ff647c12}.status.success{color:#8de7bb;background:#54d69a12}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tabs button{background:#171725;border:1px solid var(--line);color:#ccc;padding:10px 14px;border-radius:9px}.tabs button.active{background:#33205e;border-color:#8054d8;color:white}.back{background:none;border:0;color:#bda7ff;padding:0;margin-bottom:22px;font-weight:700}.empty{border:1px dashed #414157;padding:26px;border-radius:12px;color:var(--muted);text-align:center}
+footer{border-top:1px solid var(--line);padding:28px clamp(16px,4vw,58px);color:#858599;font-size:12px}
+.modal-wrap{position:fixed;inset:0;background:#000b;z-index:60;display:grid;place-items:center;padding:16px}.modal{width:min(440px,100%);background:#141421;border:1px solid var(--line);border-radius:18px;padding:26px;max-height:90vh;overflow:auto}.modal h2{margin:0 0 7px}.modal .sub{margin-bottom:22px}.modal-close{float:right;background:none;border:0;color:#aaa;font-size:24px}.modal-switch{background:none;border:0;color:#bba4ff;padding:8px 0}.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.price{font-size:34px;font-weight:900;margin:12px 0}.feature-list{color:#c4c4d2;line-height:2;padding-left:18px}
+@media(max-width:760px){header{height:auto;min-height:64px;flex-wrap:wrap;gap:8px;padding:12px 16px}.logo{font-size:23px}nav{order:3;flex-basis:100%;overflow-x:auto;gap:20px;padding:2px 0 4px}nav button{font-size:13px}.header-right{margin-left:auto}.search{width:130px}.hero{min-height:420px;padding:45px 20px}.hero h1{font-size:42px}.content{padding:22px 16px 55px}.rail{grid-auto-columns:145px}.profile-layout{grid-template-columns:1fr}.profile-side{padding-bottom:8px}.plans{grid-template-columns:1fr}.page{padding:30px 16px 60px}}
+@media(max-width:390px){.search{width:105px}.header-right{gap:7px}.rail{grid-auto-columns:132px}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="#" onclick="showHome();return false">S<span>ystem</span></a>
-  <nav class="nav"><a href="#" onclick="showHome();return false">Início</a><a href="#filmes">Filmes</a><a href="#series">Séries</a><a href="#originais">Originais</a><a href="#planos">Planos</a></nav>
-  <div class="right">
-    <button class="login-link" id="login-open" onclick="openAuth('login')">Entrar</button>
-    <button class="avatar-btn" id="avatar-button" onclick="toggleDropdown()" aria-label="Abrir menu da conta">S</button>
-  </div>
-  <div class="dropdown" id="account-dropdown">
-    <div class="drop-user"><div class="mini" id="dropdown-photo">S</div><div><b id="dropdown-name">Minha conta</b><small id="dropdown-email"></small></div></div>
-    <button class="drop-item" onclick="showProfileTab('account')">◉　Minha conta</button>
-    <button class="drop-item" onclick="showProfileTab('subscription')">▣　Minha assinatura</button>
-    <button class="drop-item" onclick="showProfileTab('settings')">⚙　Configurações</button>
-    <button class="drop-item signout" onclick="systemSignOut()">↪　Sair da conta</button>
-  </div>
-</header>
-
-<main id="home-page">
-<section class="hero"><div class="hero-content"><div class="eyebrow">Entre em um novo universo</div><h1>Histórias que<br>ficam com você.</h1><p>Filmes, séries e descobertas em um só lugar. Encontre sua próxima história favorita na System.</p><div class="hero-actions"><button class="cta" onclick="openAuth('signup')">Começar agora</button><button class="outline" onclick="document.getElementById('filmes').scrollIntoView()">Explorar catálogo</button></div></div></section>
-<section class="section" id="filmes"><h2>Filmes em destaque</h2><div class="rail">
-<div class="poster"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" alt=""><span>Além do Horizonte</span></div>
-<div class="poster"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80" alt=""><span>Terras Distantes</span></div>
-<div class="poster"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=600&q=80" alt=""><span>Noite Infinita</span></div>
-<div class="poster"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=600&q=80" alt=""><span>Mar Aberto</span></div>
-<div class="poster"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=600&q=80" alt=""><span>Último Verão</span></div>
-</div></section>
-<section class="section" id="series"><h2>Séries para descobrir</h2><div class="rail">
-<div class="poster"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=600&q=80" alt=""><span>O Caminho</span></div>
-<div class="poster"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80" alt=""><span>Entre Mundos</span></div>
-<div class="poster"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=600&q=80" alt=""><span>Terra Selvagem</span></div>
-<div class="poster"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80" alt=""><span>Horizonte Azul</span></div>
-<div class="poster"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=600&q=80" alt=""><span>Refúgio</span></div>
-</div></section>
-<section class="section" id="originais"><h2>Descubra a System</h2><div class="feature-grid"><div class="feature"><b>Um universo de histórias</b><p>Explore uma experiência de entretenimento feita para descobrir algo novo.</p></div><div class="feature"><b>Sua conta, do seu jeito</b><p>Um perfil individual para cada assinante, com seus próprios dados e assinatura.</p></div><div class="feature"><b>Em todos os seus momentos</b><p>Acesse a System pelo navegador do celular, computador ou TV compatível.</p></div></div></section>
-<section class="plan" id="planos"><div><h2>Seu próximo universo começa aqui.</h2><p>Uma assinatura individual. Sua própria conta.</p></div><div><div class="price">R$ 30 <small>/ mês</small></div><button class="cta" onclick="openAuth('signup')">Criar minha conta</button></div></section>
-</main>
-
-<section class="profile-wrap" id="profile-page">
-  <div class="profile-head"><div class="profile-photo" id="big-avatar">S</div><div><div class="eyebrow">SUA CONTA SYSTEM</div><h1 id="profile-heading">Minha conta</h1><p id="profile-subtitle">Gerencie seus dados e sua assinatura.</p></div></div>
-  <div class="profile-layout">
-    <aside class="profile-nav"><button class="active" data-tab="account" onclick="showProfileTab('account')">Meu perfil</button><button data-tab="subscription" onclick="showProfileTab('subscription')">Assinatura</button><button data-tab="settings" onclick="showProfileTab('settings')">Configurações</button></aside>
-    <div class="profile-card">
-      <div class="tab-content active" id="tab-account"><h2>Meu perfil</h2><p class="muted">Atualize as informações da sua conta.</p>
-        <div class="photo-row"><div class="profile-photo" id="edit-avatar">S</div><div><button class="small-btn" onclick="document.getElementById('avatar-file').click()">Alterar foto</button><div class="muted" style="font-size:11px;margin-top:6px">JPG, PNG ou WebP · até 3 MB</div><input id="avatar-file" type="file" accept="image/*" class="hidden" onchange="uploadAvatar(event)"></div></div>
-        <div class="field"><label>Nome completo</label><input id="profile-fullname" placeholder="Seu nome completo"></div>
-        <div class="field"><label>Nome de usuário</label><input id="profile-username" placeholder="Escolha um nome de usuário"></div>
-        <button class="cta full" onclick="saveProfile()">Salvar alterações</button><p class="message" id="profile-message"></p>
-      </div>
-      <div class="tab-content" id="tab-subscription"><h2>Minha assinatura</h2><p class="muted">Seu plano é individual e fica vinculado somente à sua conta.</p><div class="subscription-box"><div class="eyebrow">PLANO SYSTEM</div><div class="price" style="margin:8px 0">R$ 30 <small>/ mês</small></div><span class="status" id="subscription-status">Sem assinatura ativa</span><p class="muted" id="subscription-detail">Você ainda não possui uma assinatura ativa.</p></div><p class="empty">A ativação do plano será confirmada após a configuração do pagamento e a validação pelo administrador.</p><p class="message" id="subscription-message"></p></div>
-      <div class="tab-content" id="tab-settings"><h2>Configurações da conta</h2><p class="muted">Altere seu e-mail ou sua senha. Por segurança, o Supabase poderá pedir confirmação por e-mail.</p>
-        <div class="field"><label>E-mail atual</label><input id="profile-email-current" type="email" disabled></div>
-        <div class="field"><label>Alterar e-mail</label><input id="profile-email-new" type="email" placeholder="Novo endereço de e-mail"></div>
-        <button class="small-btn" onclick="changeEmail()">Atualizar e-mail</button>
-        <div class="field"><label>Nova senha</label><input id="profile-password-new" type="password" placeholder="Digite uma nova senha (mínimo 6 caracteres)"></div>
-        <button class="small-btn" onclick="changePassword()">Atualizar senha</button>
-        <p class="message" id="settings-message"></p>
-        <hr style="border:0;border-top:1px solid var(--line);margin:25px 0">
-        <button class="small-btn" style="color:#ff9caa" onclick="systemSignOut()">Sair da conta</button>
-      </div>
+<header>
+  <a class="logo" href="#" onclick="showPage('home');return false">System</a>
+  <nav aria-label="Navegação principal">
+    <button data-page="home" class="active">Início</button>
+    <button data-page="movies">Filmes</button>
+    <button data-page="series">Séries</button>
+    <button data-page="originals">Originais</button>
+    <button data-page="plans">Planos</button>
+  </nav>
+  <div class="header-right">
+    <input id="searchBox" class="search" type="search" placeholder="Buscar..." aria-label="Buscar conteúdo">
+    <button id="avatarButton" class="avatar-btn" aria-label="Abrir conta" title="Minha conta">?</button>
+    <div id="accountMenu" class="account-menu hidden">
+      <div class="user-mini"><strong id="menuName">Visitante</strong><small id="menuEmail">Entre na sua conta</small></div>
+      <button onclick="openAccount()">Minha conta</button>
+      <button onclick="showPage('subscription')">Minha assinatura</button>
+      <button onclick="showPage('settings')">Configurações</button>
+      <button id="menuLogin" onclick="openAuth('login')">Entrar / Criar conta</button>
+      <button id="menuLogout" class="hidden" onclick="signOut()">Sair</button>
     </div>
   </div>
-</section>
+</header>
+<main id="app">
+  <section id="homePage">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">Seu próximo universo começa aqui</div>
+        <h1>Histórias que<br>ficam com você.</h1>
+        <p>Filmes, séries e grandes histórias em um só lugar. Descubra seu próximo favorito no System.</p>
+        <div class="actions"><button class="btn btn-primary" onclick="showPage('movies')">Explorar catálogo</button><button class="btn btn-secondary" onclick="showPage('plans')">Conhecer o plano</button></div>
+      </div>
+    </div>
+    <div class="content">
+      <section class="section"><div class="section-head"><h2>Em destaque</h2><span>Seleção System</span></div><div class="rail" id="featuredRail"></div></section>
+      <section class="section"><div class="section-head"><h2>Filmes para sua próxima sessão</h2><span>Filmes</span></div><div class="rail" id="movieRail"></div></section>
+      <section class="section"><div class="section-head"><h2>Séries para maratonar</h2><span>Séries</span></div><div class="rail" id="seriesRail"></div></section>
+    </div>
+  </section>
+  <section id="otherPage" class="hidden"></section>
+</main>
+<footer>System © <span id="year"></span> · Entretenimento em um só lugar.</footer>
 
-<div class="overlay" id="auth-overlay" onclick="if(event.target===this)closeAuth()"><div class="modal"><button class="close" onclick="closeAuth()">×</button><div class="brand" style="margin-bottom:20px">S<span>ystem</span></div><h2 id="auth-title">Entre na sua conta</h2><p class="muted" id="auth-subtitle">Acesse sua experiência System.</p>
-  <div class="field hidden" id="signup-name-wrap"><label>Nome completo</label><input id="signup-name" autocomplete="name" placeholder="Como podemos te chamar?"></div>
-  <div class="field"><label>E-mail</label><input id="auth-email" type="email" autocomplete="email" placeholder="seu@email.com"></div>
-  <div class="field"><label>Senha</label><input id="auth-password" type="password" autocomplete="current-password" placeholder="Sua senha"></div>
-  <button class="cta full" id="auth-submit" onclick="submitAuth()">Entrar</button><button class="switch" id="auth-switch" onclick="toggleAuthMode()">Ainda não tem conta? Criar conta</button><p class="message" id="auth-message"></p>
-</div></div>
-
+<div id="authWrap" class="modal-wrap hidden">
+ <div class="modal">
+  <button class="modal-close" onclick="closeAuth()" aria-label="Fechar">×</button>
+  <h2 id="authTitle">Entre no System</h2><p class="sub" id="authSubtitle">Acesse sua conta para continuar.</p>
+  <form id="authForm">
+   <div id="nameField" class="field hidden"><label for="authName">Nome</label><input id="authName" autocomplete="name" maxlength="60"></div>
+   <div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" required maxlength="150"></div>
+   <div class="field"><label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="6"></div>
+   <button class="btn btn-primary" id="authSubmit" type="submit" style="width:100%">Entrar</button>
+  </form>
+  <div id="authMessage" class="status hidden"></div>
+  <button id="authSwitch" class="modal-switch" onclick="toggleAuthMode()">Não tem conta? Criar conta</button>
+ </div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://kveyztpyrrndzsznqxqh.supabase.co";
-const SUPABASE_KEY = "sb_publishable_jJqVpoUi4F5f6ueMj45kag_eZ6ewH6J";
-const systemSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let authMode = "login";
-let currentUser = null;
-let currentAvatarUrl = null;
-
-function openAuth(mode="login"){authMode=mode;updateAuthMode();document.getElementById("auth-overlay").classList.add("show");}
-function closeAuth(){document.getElementById("auth-overlay").classList.remove("show");}
-function updateAuthMode(){
- const signup=authMode==="signup";
- document.getElementById("auth-title").textContent=signup?"Crie sua conta":"Entre na sua conta";
- document.getElementById("auth-subtitle").textContent=signup?"Sua conta individual na System começa aqui.":"Acesse sua experiência System.";
- document.getElementById("signup-name-wrap").classList.toggle("hidden",!signup);
- document.getElementById("auth-submit").textContent=signup?"Criar minha conta":"Entrar";
- document.getElementById("auth-switch").textContent=signup?"Já tem uma conta? Entrar":"Ainda não tem conta? Criar conta";
- document.getElementById("auth-message").textContent="";
+/* Configuração pública do projeto Supabase. Nunca coloque a service_role key aqui. */
+const SUPABASE_URL = 'https://kveyztpyrrndzsznqxqh.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_jJqVpoUi4F5f6ueMj45kag_eZ6ewH6J';
+let db = null, currentUser = null, currentProfile = null, authMode = 'login', profileTab = 'profile';
+const sample = [
+ {title:'Além do Horizonte',type:'Filme',label:'Destaque',img:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&auto=format&fit=crop'},
+ {title:'Noite Infinita',type:'Série',label:'Série',img:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500&auto=format&fit=crop'},
+ {title:'Código de Origem',type:'Filme',label:'Filme',img:'https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500&auto=format&fit=crop'},
+ {title:'O Último Reino',type:'Série',label:'Série',img:'https://images.unsplash.com/photo-1511497584788-876760111969?w=500&auto=format&fit=crop'},
+ {title:'Entre Mundos',type:'Filme',label:'Destaque',img:'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=500&auto=format&fit=crop'},
+ {title:'Linha de Frente',type:'Série',label:'Série',img:'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=500&auto=format&fit=crop'}
+];
+function initRails(){
+ const card = x => `<article class="poster"><img src="${x.img}" alt="${x.title}" loading="lazy"><span class="tag">${x.label}</span><div class="poster-title">${x.title}</div></article>`;
+ document.getElementById('featuredRail').innerHTML = sample.slice(0,4).map(card).join('');
+ document.getElementById('movieRail').innerHTML = sample.filter(x=>x.type==='Filme').map(card).join('');
+ document.getElementById('seriesRail').innerHTML = sample.filter(x=>x.type==='Série').map(card).join('');
 }
-function toggleAuthMode(){authMode=authMode==="login"?"signup":"login";updateAuthMode();}
-function authMessage(t){document.getElementById("auth-message").textContent=t;}
-async function submitAuth(){
- const email=document.getElementById("auth-email").value.trim();
- const password=document.getElementById("auth-password").value;
- const name=document.getElementById("signup-name").value.trim();
- if(!email||!password){authMessage("Preencha o e-mail e a senha.");return;}
- if(password.length<6){authMessage("A senha precisa ter pelo menos 6 caracteres.");return;}
- const btn=document.getElementById("auth-submit");btn.disabled=true;
- authMessage(authMode==="signup"?"Criando sua conta...":"Entrando...");
+function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function setActive(page){document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));}
+function showPage(page){
+ document.getElementById('accountMenu').classList.add('hidden');
+ document.getElementById('homePage').classList.toggle('hidden',page!=='home');
+ const other=document.getElementById('otherPage'); other.classList.toggle('hidden',page==='home');
+ setActive(page);
+ if(page==='home'){window.scrollTo({top:0,behavior:'smooth'});return;}
+ if(page==='movies'||page==='series'||page==='originals'){
+  const filtered=page==='movies'?sample.filter(x=>x.type==='Filme'):page==='series'?sample.filter(x=>x.type==='Série'):sample.slice(0,4);
+  other.innerHTML=`<div class="page"><button class="back" onclick="showPage('home')">← Voltar ao início</button><h1>${page==='movies'?'Filmes':page==='series'?'Séries':'Originais System'}</h1><p class="sub">Explore o catálogo do System.</p><div class="rail">${filtered.map(x=>`<article class="poster"><img src="${x.img}" alt="${escapeHTML(x.title)}"><span class="tag">${x.label}</span><div class="poster-title">${escapeHTML(x.title)}</div></article>`).join('')}</div></div>`;
+ }else if(page==='plans'){
+  other.innerHTML=`<div class="page"><button class="back" onclick="showPage('home')">← Voltar ao início</button><h1>Um plano. Muitas histórias.</h1><p class="sub">Entre no universo System.</p><div class="plans"><div class="panel"><span class="eyebrow">System mensal</span><div class="price">R$ 30 <small style="font-size:14px;color:#aaa">/ mês</small></div><ul class="feature-list"><li>Acesso conforme assinatura ativa</li><li>Conta individual</li><li>Perfil pessoal</li><li>Assinatura de 30 dias após confirmação</li></ul><button class="btn btn-primary" onclick="openAccount()">Minha conta</button></div><div class="panel"><h2>Como assinar</h2><p class="sub">O pagamento e a ativação ainda são realizados manualmente pelo administrador. Esta página não cobra nem confirma pagamentos.</p></div></div></div>`;
+ }else if(page==='profile'){renderAccountPage('profile');}
+ else if(page==='subscription'){renderAccountPage('subscription');}
+ else if(page==='settings'){renderAccountPage('settings');}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function openAccount(){showPage('profile');}
+function showStatus(id,msg,type=''){const el=document.getElementById(id);if(!el)return;el.textContent=msg;el.className='status'+(type?' '+type:'');el.classList.remove('hidden');}
+function hideStatus(id){const el=document.getElementById(id);if(el)el.classList.add('hidden');}
+function openAuth(mode='login'){authMode=mode;document.getElementById('authWrap').classList.remove('hidden');updateAuthModal();}
+function closeAuth(){document.getElementById('authWrap').classList.add('hidden');}
+function toggleAuthMode(){authMode=authMode==='login'?'signup':'login';updateAuthModal();}
+function updateAuthModal(){
+ const signup=authMode==='signup';document.getElementById('authTitle').textContent=signup?'Crie sua conta':'Entre no System';
+ document.getElementById('authSubtitle').textContent=signup?'Cadastre seus dados para criar sua conta individual.':'Acesse sua conta para continuar.';
+ document.getElementById('nameField').classList.toggle('hidden',!signup);
+ document.getElementById('authName').required=signup;
+ document.getElementById('authPassword').autocomplete=signup?'new-password':'current-password';
+ document.getElementById('authSubmit').textContent=signup?'Criar conta':'Entrar';
+ document.getElementById('authSwitch').textContent=signup?'Já tem conta? Entrar':'Não tem conta? Criar conta';
+ hideStatus('authMessage');
+}
+async function authSubmit(e){
+ e.preventDefault();if(!db){showStatus('authMessage','Não foi possível conectar ao serviço de conta. Atualize a página e tente novamente.','error');return;}
+ const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value,name=document.getElementById('authName').value.trim();
+ const btn=document.getElementById('authSubmit');btn.disabled=true;btn.textContent='Aguarde...';hideStatus('authMessage');
  try{
-  if(authMode==="signup"){
-   if(!name){authMessage("Informe seu nome completo.");return;}
-   const {data,error}=await systemSupabase.auth.signUp({email,password,options:{data:{full_name:name}}});
-   if(error)throw error;
-   if(data.session){currentUser=data.user;await ensureProfile(data.user,name);closeAuth();await loadProfile();}
-   else authMessage("Cadastro realizado! Confira seu e-mail para confirmar a conta e depois entre na System.");
+  if(authMode==='signup'){
+   const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name}}});if(error)throw error;
+   if(data.session){currentUser=data.user;await loadProfile();closeAuth();showPage('home');}
+   else showStatus('authMessage','Conta criada. Confira seu e-mail para confirmar o cadastro e depois entre no System.','success');
   }else{
-   const {data,error}=await systemSupabase.auth.signInWithPassword({email,password});
-   if(error)throw error;
-   currentUser=data.user;closeAuth();await loadProfile();
+   const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
+   currentUser=data.user;await loadProfile();closeAuth();showPage('home');
   }
- }catch(e){authMessage(e.message||"Não foi possível concluir. Tente novamente.");}
- finally{btn.disabled=false;}
+ }catch(err){showStatus('authMessage',friendlyError(err),'error');}
+ finally{btn.disabled=false;btn.textContent=authMode==='signup'?'Criar conta':'Entrar';}
 }
-async function ensureProfile(user,name){
- const {error}=await systemSupabase.from("profiles").upsert({id:user.id,full_name:name||user.user_metadata?.full_name||""},{onConflict:"id"});
- if(error)console.warn("Perfil inicial:",error.message);
-}
-function initials(name){return (name||"S").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase()||"S";}
-function setAvatar(el,url,name){el.innerHTML="";if(url){const img=document.createElement("img");img.src=url;img.alt="Foto de perfil";el.appendChild(img);}else el.textContent=initials(name);}
+function friendlyError(err){const m=err?.message||'Erro inesperado.';if(/invalid login credentials/i.test(m))return'E-mail ou senha incorretos.';if(/email not confirmed/i.test(m))return'Confirme seu e-mail antes de entrar.';return m;}
 async function loadProfile(){
- const {data:{user},error:userError}=await systemSupabase.auth.getUser();
- if(userError||!user){showHome();return;}
- currentUser=user;
- let profile={};
- const {data,error}=await systemSupabase.from("profiles").select("full_name,username,avatar_url").eq("id",user.id).maybeSingle();
- if(error){console.warn("Leitura do perfil:",error.message);}
- if(data)profile=data;else await ensureProfile(user,user.user_metadata?.full_name||"");
- const name=profile.full_name||user.user_metadata?.full_name||"Minha conta";
- currentAvatarUrl=profile.avatar_url||null;
- document.getElementById("profile-heading").textContent=name;
- document.getElementById("profile-subtitle").textContent="@"+(profile.username||"usuário System")+" · "+(user.email||"");
- document.getElementById("profile-fullname").value=profile.full_name||user.user_metadata?.full_name||"";
- document.getElementById("profile-username").value=profile.username||"";
- document.getElementById("profile-email-current").value=user.email||"";
- setAvatar(document.getElementById("avatar-button"),currentAvatarUrl,name);
- setAvatar(document.getElementById("dropdown-photo"),currentAvatarUrl,name);
- setAvatar(document.getElementById("big-avatar"),currentAvatarUrl,name);
- setAvatar(document.getElementById("edit-avatar"),currentAvatarUrl,name);
- document.getElementById("dropdown-name").textContent=name;
- document.getElementById("dropdown-email").textContent=user.email||"";
- document.getElementById("login-open").classList.add("hidden");
- document.getElementById("avatar-button").style.display="flex";
- document.getElementById("home-page").classList.add("hidden");
- document.getElementById("profile-page").classList.add("show");
- await loadSubscription();
+ if(!db||!currentUser)return;
+ const {data,error}=await db.from('profiles').select('id,full_name,username,avatar_url,role').eq('id',currentUser.id).maybeSingle();
+ if(error){console.error('profile read',error);currentProfile=null;}else currentProfile=data;
+ updateHeader();
 }
-function showHome(){document.getElementById("home-page").classList.remove("hidden");document.getElementById("profile-page").classList.remove("show");}
-function toggleDropdown(){document.getElementById("account-dropdown").classList.toggle("open");}
-function showProfileTab(tab){
- document.getElementById("account-dropdown").classList.remove("open");
- document.getElementById("home-page").classList.add("hidden");
- document.getElementById("profile-page").classList.add("show");
- document.querySelectorAll(".profile-nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
- document.querySelectorAll(".tab-content").forEach(el=>el.classList.remove("active"));
- document.getElementById("tab-"+tab).classList.add("active");
- window.scrollTo({top:0,behavior:"smooth"});
+function updateHeader(){
+ const name=currentProfile?.full_name||currentUser?.user_metadata?.full_name||'Minha conta';
+ document.getElementById('menuName').textContent=name;document.getElementById('menuEmail').textContent=currentUser?.email||'Entre na sua conta';
+ document.getElementById('menuLogin').classList.toggle('hidden',!!currentUser);document.getElementById('menuLogout').classList.toggle('hidden',!currentUser);
+ const b=document.getElementById('avatarButton');
+ if(currentProfile?.avatar_url){b.innerHTML=`<img src="${escapeHTML(currentProfile.avatar_url)}" alt="Foto do perfil">`;}
+ else b.textContent=(name.trim()[0]||'?').toUpperCase();
+}
+async function signOut(){if(db)await db.auth.signOut();currentUser=null;currentProfile=null;updateHeader();showPage('home');}
+function accountShell(title,desc,body){return `<div class="page"><button class="back" onclick="showPage('home')">← Voltar ao início</button><h1>${title}</h1><p class="sub">${desc}</p>${body}</div>`;}
+function renderAccountPage(tab){
+ if(!currentUser){document.getElementById('otherPage').innerHTML=accountShell('Sua conta','Entre ou crie sua conta individual no System.',`<div class="panel"><h2>Acesse o System</h2><p class="sub">Entre para editar seu perfil, ver sua assinatura e configurar sua conta.</p><button class="btn btn-primary" onclick="openAuth('login')">Entrar / Criar conta</button></div>`);return;}
+ profileTab=tab;
+ const tabs=`<div class="tabs"><button class="${tab==='profile'?'active':''}" onclick="renderAccountPage('profile')">Meu perfil</button><button class="${tab==='subscription'?'active':''}" onclick="renderAccountPage('subscription')">Assinatura</button><button class="${tab==='settings'?'active':''}" onclick="renderAccountPage('settings')">Configurações</button></div>`;
+ let body='';
+ if(tab==='profile'){
+  const p=currentProfile||{},initial=(p.full_name||currentUser.email||'U')[0].toUpperCase();
+  body=`<div class="panel"><div class="profile-layout"><div class="profile-side"><div class="big-avatar" id="bigAvatar">${p.avatar_url?`<img src="${escapeHTML(p.avatar_url)}" alt="Foto do perfil">`:escapeHTML(initial)}</div><label class="btn btn-secondary" for="avatarFile" style="display:inline-block">Trocar foto</label><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="uploadAvatar(this)"><p class="hint">JPG, PNG ou WebP. Recomendado: imagem quadrada.</p></div><div><h2>Informações do perfil</h2><div class="field"><label for="profileName">Nome</label><input id="profileName" maxlength="60" value="${escapeHTML(p.full_name||'')}"></div><div class="field"><label for="profileUsername">Nome de usuário</label><input id="profileUsername" maxlength="24" value="${escapeHTML(p.username||'')}" placeholder="seuusuario"><div class="hint">Use letras, números e underline.</div></div><div class="field"><label>E-mail da conta</label><input value="${escapeHTML(currentUser.email||'')}" disabled></div><button class="btn btn-primary" onclick="saveProfile()">Salvar alterações</button><div id="profileMessage" class="status hidden"></div></div></div></div>`;
+ }else if(tab==='subscription'){
+  body=`<div class="panel"><h2>Minha assinatura</h2><div id="subscriptionInfo" class="status">Carregando informações...</div><p class="hint">O plano custa R$ 30 por mês. A ativação depende da confirmação manual do pagamento pelo administrador. Não há cobrança automática neste site.</p></div>`;
+ }else{
+  body=`<div class="panel"><h2>Segurança da conta</h2><div class="field"><label for="newEmail">Alterar e-mail</label><input id="newEmail" type="email" placeholder="novo@email.com"></div><button class="btn btn-secondary" onclick="changeEmail()">Atualizar e-mail</button><hr style="border:0;border-top:1px solid var(--line);margin:24px 0"><div class="field"><label for="newPassword">Nova senha</label><input id="newPassword" type="password" minlength="6" placeholder="Mínimo de 6 caracteres"></div><button class="btn btn-secondary" onclick="changePassword()">Alterar senha</button><div id="settingsMessage" class="status hidden"></div></div><div class="panel"><h2>Sessão</h2><button class="btn btn-secondary" onclick="signOut()">Sair da conta</button></div>`;
+ }
+ document.getElementById('otherPage').innerHTML=accountShell(tab==='profile'?'Minha conta':tab==='subscription'?'Minha assinatura':'Configurações','Gerencie seus dados com segurança.',tabs+body);
+ if(tab==='subscription')loadSubscription();
 }
 async function saveProfile(){
- if(!currentUser)return;
- const msg=document.getElementById("profile-message");
- const full_name=document.getElementById("profile-fullname").value.trim();
- const username=document.getElementById("profile-username").value.trim().replace(/^@/,"");
- if(!full_name){msg.textContent="Informe seu nome completo.";return;}
- if(username&&!/^[a-zA-Z0-9_.-]{3,24}$/.test(username)){msg.textContent="Use de 3 a 24 caracteres: letras, números, ponto, traço ou underline.";return;}
- msg.textContent="Salvando...";
- const {error}=await systemSupabase.from("profiles").upsert({id:currentUser.id,full_name,username:username||null},{onConflict:"id"});
- if(error){msg.textContent=error.code==="23505"?"Esse nome de usuário já está em uso. Escolha outro.":"Não foi possível salvar: "+error.message;return;}
- document.getElementById("profile-heading").textContent=full_name;
- document.getElementById("dropdown-name").textContent=full_name;
- document.getElementById("profile-subtitle").textContent="@"+(username||"usuário System")+" · "+(currentUser.email||"");
- setAvatar(document.getElementById("avatar-button"),currentAvatarUrl,full_name);
- setAvatar(document.getElementById("dropdown-photo"),currentAvatarUrl,full_name);
- setAvatar(document.getElementById("big-avatar"),currentAvatarUrl,full_name);
- setAvatar(document.getElementById("edit-avatar"),currentAvatarUrl,full_name);
- msg.textContent="Perfil atualizado com sucesso!";
+ const full_name=document.getElementById('profileName').value.trim(),username=document.getElementById('profileUsername').value.trim().toLowerCase();
+ if(!full_name){showStatus('profileMessage','Informe seu nome.','error');return;}
+ if(username&&!/^[a-z0-9_]{3,24}$/.test(username)){showStatus('profileMessage','O usuário deve ter de 3 a 24 caracteres: letras, números ou underline.','error');return;}
+ const payload={id:currentUser.id,full_name,username:username||null};
+ const {data,error}=await db.from('profiles').upsert(payload,{onConflict:'id'}).select('id,full_name,username,avatar_url,role').single();
+ if(error){showStatus('profileMessage',error.code==='23505'?'Esse nome de usuário já está sendo usado.':error.message,'error');return;}
+ currentProfile=data;updateHeader();showStatus('profileMessage','Perfil atualizado.','success');
 }
-async function uploadAvatar(event){
- const file=event.target.files?.[0];if(!file||!currentUser)return;
- const msg=document.getElementById("profile-message");
- if(!file.type.startsWith("image/")){msg.textContent="Escolha um arquivo de imagem.";return;}
- if(file.size>3*1024*1024){msg.textContent="A imagem deve ter no máximo 3 MB.";return;}
- msg.textContent="Enviando sua foto...";
- const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
- const path=currentUser.id+"/avatar-"+Date.now()+"."+ext;
- const {error:uploadError}=await systemSupabase.storage.from("avatars").upload(path,file,{upsert:false,contentType:file.type});
- if(uploadError){msg.textContent="Erro ao enviar foto: "+uploadError.message;return;}
- const {data}=systemSupabase.storage.from("avatars").getPublicUrl(path);
- const url=data.publicUrl;
- const {error}=await systemSupabase.from("profiles").upsert({id:currentUser.id,avatar_url:url},{onConflict:"id"});
- if(error){msg.textContent="Foto enviada, mas não foi possível salvar no perfil: "+error.message;return;}
- currentAvatarUrl=url;
- const name=document.getElementById("profile-fullname").value||"Minha conta";
- ["avatar-button","dropdown-photo","big-avatar","edit-avatar"].forEach(id=>setAvatar(document.getElementById(id),url,name));
- msg.textContent="Foto de perfil atualizada!";
-}
-async function changeEmail(){
- const msg=document.getElementById("settings-message");
- const email=document.getElementById("profile-email-new").value.trim();
- if(!email){msg.textContent="Digite o novo e-mail.";return;}
- const {error}=await systemSupabase.auth.updateUser({email});
- msg.textContent=error?"Não foi possível alterar: "+error.message:"Solicitação enviada. Confira a caixa de entrada do novo e-mail para confirmar a alteração.";
-}
-async function changePassword(){
- const msg=document.getElementById("settings-message");
- const password=document.getElementById("profile-password-new").value;
- if(password.length<6){msg.textContent="A senha precisa ter pelo menos 6 caracteres.";return;}
- const {error}=await systemSupabase.auth.updateUser({password});
- msg.textContent=error?"Não foi possível alterar: "+error.message:"Senha atualizada com sucesso.";
- if(!error)document.getElementById("profile-password-new").value="";
+async function uploadAvatar(input){
+ const file=input.files?.[0];if(!file)return;
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){showStatus('profileMessage','Escolha uma imagem JPG, PNG ou WebP.','error');return;}
+ if(file.size>4*1024*1024){showStatus('profileMessage','A imagem deve ter no máximo 4 MB.','error');return;}
+ if(!db||!currentUser){showStatus('profileMessage','Entre novamente para trocar sua foto.','error');return;}
+ showStatus('profileMessage','Enviando sua foto...'); 
+ try{
+  const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+  const path=`${currentUser.id}/avatar-${Date.now()}.${ext}`;
+  const {error:upErr}=await db.storage.from('avatars').upload(path,file,{upsert:false,contentType:file.type});
+  if(upErr)throw upErr;
+  const {data:urlData}=db.storage.from('avatars').getPublicUrl(path);
+  const {data,error}=await db.from('profiles').upsert({id:currentUser.id,avatar_url:urlData.publicUrl},{onConflict:'id'}).select('id,full_name,username,avatar_url,role').single();
+  if(error)throw error;
+  currentProfile=data;updateHeader();renderAccountPage('profile');showStatus('profileMessage','Foto de perfil atualizada.','success');
+ }catch(err){showStatus('profileMessage','Não foi possível enviar a foto: '+friendlyError(err),'error');}
+ finally{input.value='';}
 }
 async function loadSubscription(){
- const status=document.getElementById("subscription-status"),detail=document.getElementById("subscription-detail");
- status.textContent="Consultando assinatura...";detail.textContent="";
- const {data,error}=await systemSupabase.from("subscriptions").select("status,starts_at,ends_at,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(1).maybeSingle();
- if(error){status.textContent="Não foi possível consultar";detail.textContent="Verifique as permissões da tabela de assinaturas.";return;}
- if(!data){status.textContent="Sem assinatura ativa";detail.textContent="Quando você contratar o plano, a situação aparecerá aqui.";return;}
- const labels={pending:"Pagamento pendente",active:"Assinatura ativa",expired:"Assinatura expirada",cancelled:"Assinatura cancelada"};
- status.textContent=labels[data.status]||data.status;
- detail.textContent=data.ends_at?"Válida até "+new Date(data.ends_at).toLocaleDateString("pt-BR"):"Seu status de assinatura está registrado na System.";
+ const el=document.getElementById('subscriptionInfo');if(!el||!db)return;
+ const {data,error}=await db.from('subscriptions').select('status,starts_at,ends_at,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(1).maybeSingle();
+ if(error){el.textContent='Não foi possível carregar a assinatura: '+error.message;el.className='status error';return;}
+ if(!data){el.textContent='Você ainda não possui uma assinatura cadastrada.';return;}
+ const statusMap={active:'Ativa',pending:'Aguardando confirmação',expired:'Expirada',cancelled:'Cancelada'};
+ const fmt=v=>v?new Date(v).toLocaleDateString('pt-BR'):'Não informado';
+ el.textContent=`Status: ${statusMap[data.status]||data.status}. Início: ${fmt(data.starts_at)}. Vencimento: ${fmt(data.ends_at)}.`;
 }
-async function systemSignOut(){
- await systemSupabase.auth.signOut();
- currentUser=null;currentAvatarUrl=null;
- document.getElementById("account-dropdown").classList.remove("open");
- document.getElementById("avatar-button").style.display="none";
- document.getElementById("login-open").classList.remove("hidden");
- document.getElementById("profile-page").classList.remove("show");
- showHome();
+async function changeEmail(){
+ const email=document.getElementById('newEmail').value.trim();if(!email){showStatus('settingsMessage','Digite o novo e-mail.','error');return;}
+ const {error}=await db.auth.updateUser({email});if(error)showStatus('settingsMessage',error.message,'error');else showStatus('settingsMessage','Solicitação enviada. Confira o e-mail para confirmar a alteração, se solicitado.','success');
 }
-systemSupabase.auth.onAuthStateChange((event,session)=>{
- if(session?.user){currentUser=session.user;setTimeout(()=>loadProfile(),0);}
- else if(event==="SIGNED_OUT"){currentUser=null;document.getElementById("profile-page").classList.remove("show");document.getElementById("avatar-button").style.display="none";document.getElementById("login-open").classList.remove("hidden");showHome();}
-});
-(async()=>{const {data:{session}}=await systemSupabase.auth.getSession();if(session)await loadProfile();})();
-document.addEventListener("click",e=>{const d=document.getElementById("account-dropdown"),a=document.getElementById("avatar-button");if(!d.contains(e.target)&&!a.contains(e.target))d.classList.remove("open");});
+async function changePassword(){
+ const password=document.getElementById('newPassword').value;if(password.length<6){showStatus('settingsMessage','A senha deve ter pelo menos 6 caracteres.','error');return;}
+ const {error}=await db.auth.updateUser({password});if(error)showStatus('settingsMessage',error.message,'error');else showStatus('settingsMessage','Senha atualizada.','success');
+}
+document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('avatarButton').addEventListener('click',()=>document.getElementById('accountMenu').classList.toggle('hidden'));
+document.addEventListener('click',e=>{const menu=document.getElementById('accountMenu');if(!menu.contains(e.target)&&!document.getElementById('avatarButton').contains(e.target))menu.classList.add('hidden');});
+document.getElementById('authForm').addEventListener('submit',authSubmit);
+document.getElementById('searchBox').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value.trim().toLowerCase();const matches=sample.filter(x=>x.title.toLowerCase().includes(q));document.getElementById('otherPage').classList.remove('hidden');document.getElementById('homePage').classList.add('hidden');document.getElementById('otherPage').innerHTML=`<div class="page"><button class="back" onclick="showPage('home')">← Voltar ao início</button><h1>Busca</h1><p class="sub">Resultados para: ${escapeHTML(q)}</p><div class="rail">${matches.map(x=>`<article class="poster"><img src="${x.img}" alt="${escapeHTML(x.title)}"><div class="poster-title">${escapeHTML(x.title)}</div></article>`).join('')||'<div class="empty">Nenhum título encontrado na demonstração.</div>'}</div></div>`;}}});
+document.getElementById('year').textContent=new Date().getFullYear();
+initRails();
+try{
+ if(window.supabase?.createClient){
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;setTimeout(async()=>{if(currentUser)await loadProfile();else{currentProfile=null;updateHeader();}},0);});
+  db.auth.getSession().then(async({data})=>{currentUser=data.session?.user||null;if(currentUser)await loadProfile();else updateHeader();});
+ }else{console.error('Biblioteca Supabase não carregou.');}
+}catch(e){console.error('Falha ao iniciar Supabase:',e);}
 </script>
 </body>
 </html>
