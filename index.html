@@ -248,7 +248,27 @@ footer{border-top:1px solid #ffffff12;padding:26px 0 38px;color:#858b99;font-siz
     if (error) return systemMessage(error.message);
 
     systemMessage("Login realizado com sucesso!");
+
+async function systemSignIn() {
+  const email = document.getElementById("system-email").value.trim();
+  const password = document.getElementById("system-password").value;
+
+  systemMessage("Entrando...");
+
+  const { data, error } = await systemAuth.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    return systemMessage(error.message);
   }
+
+  systemMessage("Login realizado com sucesso!");
+
+  await systemLoadProfile();
+}
+
 
   async function systemSignOut() {
     const { error } = await systemAuth.auth.signOut();
