@@ -80,4 +80,181 @@ footer{border-top:1px solid #ffffff12;padding:26px 0 38px;color:#858b99;font-siz
   );
 </script>
 
+<style>
+  #system-auth-button {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+    z-index: 9998;
+    background: linear-gradient(135deg, #792cff, #247bff);
+    color: white;
+    border: 0;
+    border-radius: 30px;
+    padding: 14px 23px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  #system-auth {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,.88);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .system-auth-box {
+    width: 100%;
+    max-width: 390px;
+    background: #141421;
+    border: 1px solid #49317c;
+    border-radius: 18px;
+    padding: 26px;
+    color: white;
+    font-family: Arial, sans-serif;
+  }
+
+  .system-auth-box h2 {
+    color: #a77aff;
+    text-align: center;
+  }
+
+  .system-auth-box input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    margin: 8px 0;
+    border: 1px solid #393950;
+    border-radius: 9px;
+    background: #202033;
+    color: white;
+  }
+
+  .system-auth-box button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(135deg,#792cff,#247bff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .system-auth-box .secondary {
+    background: #29293c;
+  }
+
+  #system-auth-message {
+    font-size: 13px;
+    text-align: center;
+    margin-top: 12px;
+  }
+</style>
+
+<button id="system-auth-button" onclick="systemOpenAuth()">
+  Entrar / Cadastrar
+</button>
+
+<div id="system-auth">
+  <div class="system-auth-box">
+    <h2>System</h2>
+    <p style="text-align:center">Entre ou crie sua conta.</p>
+
+    <input id="system-name" placeholder="Seu nome completo">
+
+    <input id="system-email" type="email"
+      placeholder="Seu e-mail">
+
+    <input id="system-password" type="password"
+      placeholder="Sua senha">
+
+    <button onclick="systemSignIn()">Entrar</button>
+
+    <button onclick="systemSignUp()" class="secondary">
+      Criar minha conta
+    </button>
+
+    <button onclick="systemSignOut()" class="secondary">
+      Sair da conta
+    </button>
+
+    <button onclick="systemCloseAuth()" class="secondary">
+      Fechar
+    </button>
+
+    <p id="system-auth-message"></p>
+  </div>
+</div>
+
+<script>
+  const systemAuth = window.systemSupabase;
+
+  function systemOpenAuth() {
+    document.getElementById("system-auth").style.display = "flex";
+  }
+
+  function systemCloseAuth() {
+    document.getElementById("system-auth").style.display = "none";
+  }
+
+  function systemMessage(message) {
+    document.getElementById("system-auth-message").textContent = message;
+  }
+
+  async function systemSignUp() {
+    const name = document.getElementById("system-name").value.trim();
+    const email = document.getElementById("system-email").value.trim();
+    const password = document.getElementById("system-password").value;
+
+    if (!name || !email || !password) {
+      return systemMessage("Preencha todos os campos.");
+    }
+
+    if (password.length < 6) {
+      return systemMessage("A senha precisa ter pelo menos 6 caracteres.");
+    }
+
+    systemMessage("Criando sua conta...");
+
+    const { error } = await systemAuth.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name: name }
+      }
+    });
+
+    if (error) return systemMessage(error.message);
+
+    systemMessage("Cadastro realizado! Confira seu e-mail para confirmar a conta, se solicitado.");
+  }
+
+  async function systemSignIn() {
+    const email = document.getElementById("system-email").value.trim();
+    const password = document.getElementById("system-password").value;
+
+    systemMessage("Entrando...");
+
+    const { error } = await systemAuth.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) return systemMessage(error.message);
+
+    systemMessage("Login realizado com sucesso!");
+  }
+
+  async function systemSignOut() {
+    const { error } = await systemAuth.auth.signOut();
+
+    systemMessage(error ? error.message : "Você saiu da sua conta.");
+  }
+</script>
+
 </body></html>
